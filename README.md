@@ -1,35 +1,64 @@
 # Manoj Lingamgunta — QA Automation Showcase
 
-A self-directed portfolio demonstration project showing a maintainable Playwright + TypeScript test suite with UI and API coverage.
+A self-directed QA automation portfolio project demonstrating UI and API testing using Playwright and TypeScript, with a maintainable Page Object Model architecture and GitHub Actions CI integration.
 
-> **Important:** This is an independent learning/demo project. It is not employer/client work. Public demo services are used; their availability and behavior can change.
+> **Important:** This is an independent learning and demonstration project, not employer or client work. It uses publicly available demo services whose availability and behavior may change.
 
-## What this demonstrates
+## What This Project Demonstrates
 
-- Page Object Model (POM) for UI test maintainability
-- Positive, negative and boundary-style login scenarios
-- End-to-end cart flow
-- API status-code, response-contract and payload assertions
-- Screenshots, video and trace capture on failures
-- HTML reporting
-- GitHub Actions CI workflow
+- UI automation using Playwright and TypeScript.
+- Page Object Model (POM) for reusable page interactions.
+- Positive and negative login scenarios.
+- End-to-end shopping cart workflow.
+- REST API testing using GET and POST requests.
+- HTTP status-code, response-contract and payload assertions.
+- Failure evidence through screenshots, videos and traces.
+- Playwright HTML reporting.
+- Separate UI and API GitHub Actions CI jobs.
 
-## Technology
+## Technology Stack
 
 - Playwright Test
 - TypeScript
 - Node.js
+- Git and GitHub
 - GitHub Actions
 
 ## Prerequisites
 
-Install Node.js 20 or later and Git.
+- Node.js 20 or later
+- Git
+- npm
 
-## Run locally
+## Installation and Execution
+
+Clone the repository:
+
+```bash
+git clone https://github.com/manoj-lingamgunta-qa/qa-automation-playwright-typescript.git
+```
+
+Navigate into the project:
+
+```bash
+cd qa-automation-playwright-typescript
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Install the Chromium browser:
+
+```bash
 npx playwright install chromium
+```
+
+Run all tests:
+
+```bash
 npm test
 ```
 
@@ -45,60 +74,95 @@ Run only API tests:
 npm run test:api
 ```
 
-Open the HTML report after a run:
+Run UI tests in headed mode:
+
+```bash
+npm run test:headed
+```
+
+Open the HTML report:
 
 ```bash
 npm run report
 ```
 
-## Test coverage
+## Test Coverage
 
-| Layer | Scenario | Expected validation |
+| Layer | Scenario | Expected Validation |
 |---|---|---|
 | UI | Valid login | Inventory page appears with products |
-| UI | Locked-out account | User receives a clear error |
+| UI | Locked-out account | Appropriate error message appears |
 | UI | Empty credentials | Required-field validation appears |
 | UI | Add product to cart | Cart badge and cart item are correct |
 | API | GET post | HTTP 200 and response contract |
 | API | POST post | HTTP 201 and submitted payload |
 | API | Unknown post | HTTP 404 |
 
-## Framework structure
+## Framework Structure
 
 ```text
 .
-├── .github/workflows/playwright.yml
-├── pages/LoginPage.ts
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+├── pages/
+│   ├── LoginPage.ts
+│   └── CartPage.ts
 ├── tests/
-│   ├── api/posts.spec.ts
+│   ├── api/
+│   │   └── posts.spec.ts
 │   └── ui/
-│       ├── cart.spec.ts
-│       └── login.spec.ts
-├── playwright.config.ts
+│       ├── login.spec.ts
+│       └── cart.spec.ts
 ├── package.json
+├── package-lock.json
+├── playwright.config.ts
+├── README.md
 └── tsconfig.json
 ```
 
-## Design decisions
+## Framework Design Decisions
 
-1. Keep selectors and login actions inside a page object.
-2. Keep tests independent so they can run in parallel.
-3. Assert observable outcomes, not implementation details.
-4. Capture trace, screenshot and video when tests fail.
-5. Run the same test command locally and in CI.
+1. **Page Object Model:** Keep page locators and reusable interactions in dedicated page classes.
+2. **Test independence:** Design tests so they can execute independently and in parallel.
+3. **Meaningful assertions:** Validate observable application behavior and API responses.
+4. **Failure evidence:** Configure screenshots, videos and traces to help investigate failures.
+5. **CI integration:** Use GitHub Actions to execute UI and API test suites in separate jobs.
+6. **Maintainability:** Keep test scenarios separate from page interaction implementation.
 
-## Next enhancements
+## Current Execution Results
 
-- Add environment-based configuration and secret management.
-- Add schema validation for API responses.
-- Add reusable fixtures and test data factories.
-- Add cross-browser projects (Firefox and WebKit).
-- Add accessibility checks and visual regression.
-- Add a database integration test layer when a controlled test database is available.
-- Add Selenium + Java + TestNG suite as a separate module.
+The project has successfully completed the following local test runs:
 
-## How to explain this in an interview
+- UI automation: 4 tests passed.
+- API automation: 3 tests passed.
+- Total: 7 tests passed.
 
-"I created this as a self-directed automation showcase. It uses Playwright with TypeScript and the Page Object Model to cover key UI journeys, alongside API tests that validate status codes and response contracts. I configured failure artifacts and a GitHub Actions workflow so the suite can run automatically on pushes and pull requests. The next step is expanding coverage with fixtures, schema validation, cross-browser execution and controlled database checks."
+The separate UI and API GitHub Actions jobs have also passed in the verified workflow run.
 
-Do not describe this demo as production client work. Be ready to explain each test and run it live.
+These results represent the latest verified execution, not a guarantee that future runs against public demo services will always pass.
+
+## Future Enhancements
+
+- Environment-based configuration and secret management.
+- API JSON schema validation.
+- Reusable Playwright fixtures and test data factories.
+- Cross-browser testing with Firefox and WebKit.
+- Accessibility testing.
+- Visual regression testing.
+- Database integration testing using a controlled test database.
+- A separate Selenium + Java + TestNG automation module.
+
+## How to Explain This Project in an Interview
+
+"I developed this as a self-directed QA automation showcase using Playwright and TypeScript. I implemented the Page Object Model for login and cart functionality and created UI tests covering login scenarios and the shopping cart workflow.
+
+I also developed REST API tests covering GET, POST and negative scenarios, with assertions for status codes, response contracts and payloads.
+
+I integrated the project with GitHub Actions, where UI and API tests execute in separate CI jobs. I also configured failure evidence and HTML reporting to support debugging.
+
+My next goal is to expand the framework with reusable fixtures, API schema validation, cross-browser testing and database integration testing."
+
+---
+
+**Note:** This is a demonstration project. Be prepared to explain each test, its assertions, framework design and CI execution. Do not represent it as production client work.
