@@ -8,8 +8,8 @@ test.describe("SauceDemo login", () => {
     await login.login("standard_user", "secret_sauce");
 
     await expect(page).toHaveURL(/inventory/);
-    await expect(page.locator(".title")).toHaveText("Products");
-    await expect(page.locator(".inventory_item")).toHaveCount(6);
+    await expect(login.pageTitle).toHaveText("Products");
+    await expect(login.inventoryItems).toHaveCount(6);
   });
 
   test("locked-out user sees a meaningful error", async ({ page }) => {
